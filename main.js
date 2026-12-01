@@ -18,22 +18,33 @@ getButton.addEventListener("click", () => {
   getRepos(theInput.value.trim());
 });
 
-// Function to create a repository card
+// Function to create a repository card (built with textContent so API data is never parsed as HTML)
 function createRepoCard(repo, username) {
   const box = document.createElement("div");
   box.className = "repo-box";
 
-  box.innerHTML = `
-    ${repo.name}
-    <a href="https://github.com/${username}/${repo.name}" target="_blank">Visit</a>
-    <span>Stars ${repo.stargazers_count}</span>
-    <p>${repo.description || "No description available"}</p>
-    <small>Language: ${repo.language || "Not specified"}</small>
-    <div class="extra-info">
-      Forks: ${repo.forks_count} | Watchers: ${repo.watchers_count}
-    </div>
-  `;
+  box.append(repo.name + " ");
 
+  const link = document.createElement("a");
+  link.href = `https://github.com/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}`;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Visit";
+
+  const stars = document.createElement("span");
+  stars.textContent = `Stars ${repo.stargazers_count}`;
+
+  const description = document.createElement("p");
+  description.textContent = repo.description || "No description available";
+
+  const language = document.createElement("small");
+  language.textContent = `Language: ${repo.language || "Not specified"}`;
+
+  const extra = document.createElement("div");
+  extra.className = "extra-info";
+  extra.textContent = `Forks: ${repo.forks_count} | Watchers: ${repo.watchers_count}`;
+
+  box.append(link, stars, description, language, extra);
   return box;
 }
 
