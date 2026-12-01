@@ -2,6 +2,8 @@
 
 Type a GitHub username and see their ten most-starred public repositories, using the public GitHub REST API.
 
+A JavaScript practice project demonstrating asynchronous data fetching, GitHub REST API integration, and dynamic DOM updates.
+
 ## Features
 
 - Search as you type (debounced) or with the button
